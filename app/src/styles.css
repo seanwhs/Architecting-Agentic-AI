@@ -1,0 +1,52 @@
+/* AgentLab Console - embedded app styles. License: MIT. */
+:root {
+  --bg: #0b1220;
+  --panel: #111a2e;
+  --ink: #e6edf7;
+  --muted: #8fa0b8;
+  --accent: #4f8cff;
+  --ok: #3fb27f;
+  --warn: #d9a13c;
+  --bad: #d95c5c;
+  --border: #22314f;
+  font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+#app { max-width: 1200px; margin: 0 auto; padding: clamp(12px, 3vw, 28px); }
+.app-title { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0 0 4px; }
+.app-subtitle { color: var(--muted); margin: 0 0 16px; }
+.hidden { display: none; }
+.sandbox-banner {
+  background: #3b2f14; border: 1px solid #7a6420; color: #f4d98c;
+  padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem;
+}
+.console-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 16px; }
+@media (max-width: 820px) { .console-grid { grid-template-columns: 1fr; } }
+.panel, .panel-col { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.panel-col { display: flex; flex-direction: column; gap: 16px; }
+.panel h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+.field-label { display: block; margin: 12px 0 4px; font-size: 0.85rem; color: var(--muted); }
+input[type="text"], select {
+  width: 100%; padding: 8px 10px; background: #0d1526; color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+}
+.toggle-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; padding: 4px 8px; background: #0d1526; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #16213a; color: var(--ink); cursor: pointer; font-size: 0.95rem; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { filter: brightness(1.15); }
+.answer, .memory { white-space: pre-wrap; background: #0d1526; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; max-height: 260px; overflow: auto; margin: 0; }
+.trace { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; }
+.trace-event { padding: 6px 8px; border-left: 3px solid var(--border); margin-bottom: 6px; background: #0d1526; border-radius: 0 6px 6px 0; }
+.phase-perceive { border-left-color: #8b5cf6; }
+.phase-plan { border-left-color: var(--accent); }
+.phase-act { border-left-color: var(--ok); }
+.phase-reflect { border-left-color: var(--warn); }
+.phase-done { border-left-color: var(--ok); }
+.trace-event.blocked { border-left-color: var(--bad); }
+.trace-label { display: block; font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+.trace-detail { display: block; font-size: 0.85rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+footer.app-footer { margin-top: 18px; color: var(--muted); font-size: 0.8rem; text-align: center; }

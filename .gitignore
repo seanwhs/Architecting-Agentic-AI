@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+.vite/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log
+hts-cache/
+hts-log.txt
+*.whtt
+.env
+.env.*
+!.env.example

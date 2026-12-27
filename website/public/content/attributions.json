@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 1,
+  "project": "Architecting Agentic AI — learning ecosystem",
+  "license": {
+    "code": "MIT",
+    "docsAndMedia": "CC BY-SA 4.0"
+  },
+  "figures": [
+    {
+      "files": ["fig-agent-loop.png", "fig-runtime-anatomy.png", "fig-trace-vs-memory.png", "fig-tool-gate.png", "fig-adapter-seam.png", "fig-guardrail-gates.png", "fig-attack-containment.png", "fig-multi-agent.png", "fig-golden-trace.png", "fig-budget-curve.png", "cartoon-agent-room.png", "cartoon-guardrail-bouncer.png", "cartoon-critic.png", "ws-architecture-canvas.png", "ws-run-record.png"],
+      "author": "Sean Wong (original diagrams and cartoons for this project)",
+      "tool": "matplotlib (BSD-3-Clause)",
+      "license": "CC BY-SA 4.0",
+      "note": "All figures are original illustrations. Data charts (fig-budget-curve.png) use synthetic illustrative sample values, not measurements."
+    }
+  ],
+  "booksAndDocuments": [
+    {
+      "files": ["main-book.docx", "main-book.pdf", "companion-workbook.docx", "companion-workbook.pdf", "slide-deck.pptx", "slide-deck.pdf", "trainer-guide.docx", "trainer-guide.pdf", "student-guide.docx", "student-guide.pdf"],
+      "author": "Sean Wong (original content)",
+      "license": "CC BY-SA 4.0",
+      "note": "Draft Edition labels mark content under review, not truncation. Case-study data (Merlion Bank) is synthetic illustrative modeling parameters."
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Noto Sans SC",
+      "upstream": "https://github.com/notofonts/noto-cjk",
+      "license": "OFL-1.1",
+      "use": "figure rendering fallback (build-time only; no font files shipped in the web bundle)"
+    },
+    {
+      "name": "DejaVu Sans",
+      "upstream": "https://github.com/dejavu-fonts/dejavu-fonts",
+      "license": "Bitstream-Vera (free)",
+      "use": "figure rendering (build-time only)"
+    }
+  ],
+  "sampleData": [
+    {
+      "name": "KNOWLEDGE_BASE (app knowledge entries: Merlion Bank runbooks, approval threshold, guardrail cadence, golden set)",
+      "author": "Original fictional content for this project",
+      "license": "CC BY-SA 4.0",
+      "note": "Synthetic illustrative modeling parameters — no real institution"
+    }
+  ]
+}

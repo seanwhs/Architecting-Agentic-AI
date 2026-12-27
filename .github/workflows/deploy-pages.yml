@@ -1,0 +1,84 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  audit-build-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            website/package-lock.json
+
+      # ── Audits (FOSS licenses, artifacts, hygiene, schemas, guarantees) ──
+      - name: Run repo audits
+        run: npm run audit
+
+      # ── App: install, typecheck, test, build into the portal's public dir ──
+      - name: App — install, typecheck, test
+        working-directory: app
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: App — build (sandbox-safe bundle → website/public/app)
+        working-directory: app
+        run: npm run build
+        env:
+          AGENTLAB_OUT_DIR: ${{ github.workspace }}/website/public/app
+
+      # ── Website: install, lint, typecheck, test, build with repo base ──
+      - name: Website — install, lint, typecheck, test
+        working-directory: website
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Website — build with VITE_BASE
+        working-directory: website
+        run: npm run build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+
+      # ── E2E smoke (production-shaped preview + Playwright) ──
+      - name: E2E smoke
+        working-directory: website
+        run: |
+          npx playwright install chromium
+          VITE_BASE=/${{ github.event.repository.name }}/ npx vite preview --port 3000 --strictPort &
+          sleep 3
+          BASE_URL=http://localhost:3000/${{ github.event.repository.name }} npx playwright test
+
+      # ── Publish ──
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

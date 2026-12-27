@@ -1,0 +1,20 @@
+{
+  "name": "architecting-agentic-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learning ecosystem: main book, workbook, tutorials, training kit, reference agent runtime, and React+3D portal. MIT (code) + CC BY-SA 4.0 (docs/media).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "audit": "node scripts/audit/audit-repo.mjs",
+    "audit:licenses": "node scripts/audit/audit-repo.mjs",
+    "build:app": "cd app && npm ci && npm test && AGENTLAB_OUT_DIR=../website/public/app npm run build",
+    "build:website": "cd website && npm ci && npm run lint && npm test && VITE_BASE=/architecting-agentic-ai/ npm run build",
+    "test:app": "cd app && npm test",
+    "test:website": "cd website && npm test",
+    "test:e2e": "cd website && npx playwright install chromium && VITE_BASE=/architecting-agentic-ai/ npx vite preview --port 3000 --strictPort & sleep 3 && cd website && BASE_URL=http://localhost:3000/architecting-agentic-ai npx playwright test"
+  }
+}

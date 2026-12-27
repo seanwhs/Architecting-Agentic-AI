@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --portal-bg: #0b1220;
+  --portal-panel: #111a2e;
+  --portal-ink: #e6edf7;
+  --portal-accent: #4f8cff;
+  --portal-teal: #1b6b7a;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--portal-bg);
+  color: var(--portal-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans SC", sans-serif;
+}
+
+/* Markdown-ish typography inside the reader */
+.reader-prose pre {
+  background: #0d1526;
+  border: 1px solid #22314f;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.reader-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.85rem;
+}
+.reader-prose th {
+  background: var(--portal-teal);
+  color: #fff;
+  text-align: left;
+  padding: 6px 10px;
+}
+.reader-prose td {
+  border-top: 1px solid #22314f;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.reader-prose img {
+  max-width: 100%;
+  height: auto;
+}
