@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { markVisited, loadMastery } from "../lib/mastery";
 
 const NAV = [
@@ -23,7 +23,9 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-slate-700/70 bg-slate-950/90 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-4 py-3" aria-label="Main navigation">
-          <span className="mr-4 font-extrabold tracking-tight text-sky-300">Architecting Agentic AI</span>
+          <Link to="/" className="mr-4 rounded font-extrabold tracking-tight text-sky-300 hover:text-sky-200">
+            Architecting Agentic AI
+          </Link>
           {NAV.map((n) => (
             <NavLink
               key={n.to}
